@@ -1,0 +1,182 @@
+<div class="main-page-wrapper">
+
+  <router-outlet></router-outlet>
+  <div *ngIf="isBackdropVisible" class="modal-backdrop fade show"></div>
+
+  <div class="modal fade"
+       [class.show]="isVisible"
+       [ngStyle]="{display: isVisible ? 'block' : 'none'}"
+       tabindex="-1"
+       aria-hidden="true">
+
+    <div class="modal-dialog modal-fullscreen modal-dialog-centered">
+      <div class="container">
+        <div class="user-data-form modal-content">
+
+          <button type="button" class="btn-close"
+                  (click)="closeModal()" aria-label="Schließen"></button>
+
+          <div class="form-wrapper m-auto">
+
+            <!-- TABS -->
+            <ul class="nav nav-tabs w-100" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#fc1" role="tab">Anmelden</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#fc2" role="tab">Registrieren</button>
+              </li>
+            </ul>
+
+            <div class="tab-content mt-30">
+
+              <!-- LOGIN -->
+              <div class="tab-pane show active" role="tabpanel" id="fc1">
+                <div class="text-center mb-20">
+                  <h2>Willkommen zurück!</h2>
+                  <p class="fs-20 color-dark">Noch kein Konto?       <a href="javascript:void(0);" (click)="switchTab('signup')">Registrieren</a>
+</p>
+                </div>
+
+                <form [formGroup]="loginForm" (ngSubmit)="submitLogin()" action="javascript:void(0);">
+                  <div class="row">
+
+                    <!-- EMAIL -->
+                    <div class="col-12">
+                      <div class="input-group-meta position-relative mb-25">
+                        <label>E-Mail*</label>
+                        <input type="email" placeholder="youremail@gmail.com" formControlName="email">
+
+                        <small class="text-danger" *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.errors?.['required']">E-Mail ist erforderlich</small>
+                        <small class="text-danger" *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.errors?.['email']">Ungültiges E-Mail-Format</small>
+                      </div>
+                    </div>
+
+                    <!-- PASSWORD -->
+                    <div class="col-12">
+                      <div class="input-group-meta position-relative mb-20">
+                        <label>Passwort*</label>
+                        <div class="position-relative">
+                          <input [type]="showLoginPassword ? 'text' : 'password'" placeholder="Passwort eingeben" class="pass_log_id w-100" formControlName="password">
+                          <span class="position-absolute top-50 end-0 translate-middle-y pe-3" style="cursor:pointer;" (click)="toggleLoginPassword()">
+                            <i class="bi" [ngClass]="showLoginPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+                          </span>
+                        </div>
+
+                        <small class="text-danger" *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">Mindestens 8 Zeichen, Groß- & Kleinbuchstaben, Zahl und Symbol</small>
+                      </div>
+                    </div>
+
+                    <!-- REMEMBER -->
+                    <div class="col-12">
+                      <div class="agreement-checkbox d-flex justify-content-between align-items-center">
+                        <div>
+                          <input type="checkbox" id="remember">
+                          <label for="remember">Angemeldet bleiben</label>
+                        </div>
+                        <a href="javascript:void(0);">Passwort vergessen?</a>
+                      </div>
+                    </div>
+
+                    <!-- BUTTON -->
+                    <div class="col-12">
+                      <button class="btn-two w-100 text-uppercase d-block mt-20" type="submit">Anmelden</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+
+              <!-- SIGNUP -->
+              <div class="tab-pane" role="tabpanel" id="fc2">
+                <div class="text-center mb-20">
+                  <h2>Registrieren</h2>
+                  <p class="fs-20 color-dark">Bereits ein Konto?       <a href="javascript:void(0);" (click)="switchTab('login')">Anmelden</a>
+</p>
+                </div>
+
+                <form [formGroup]="signupForm" (ngSubmit)="submitSignup()" action="javascript:void(0);">
+                  <div class="row">
+
+                    <!-- FULL NAME -->
+                    <div class="col-12">
+                      <div class="input-group-meta position-relative mb-25">
+                        <label>Vollständiger Name*</label>
+                        <input type="text" placeholder="Max Mustermann" formControlName="fullName">
+                        <small class="text-danger" *ngIf="signupForm.get('fullName')?.touched && signupForm.get('fullName')?.errors?.['required']">Vollständiger Name ist erforderlich</small>
+                      </div>
+                    </div>
+
+                    <!-- EMAIL -->
+                    <div class="col-12">
+                      <div class="input-group-meta position-relative mb-25">
+                        <label>E-Mail*</label>
+                        <input type="email" placeholder="max@beispiel.de" formControlName="email">
+                        <small class="text-danger" *ngIf="signupForm.get('email')?.touched && signupForm.get('email')?.errors?.['required']">E-Mail ist erforderlich</small>
+                        <small class="text-danger" *ngIf="signupForm.get('email')?.touched && signupForm.get('email')?.errors?.['email']">Ungültiges E-Mail-Format</small>
+                      </div>
+                    </div>
+
+                    <!-- PASSWORD -->
+                    <div class="col-12">
+                      <div class="input-group-meta position-relative mb-20">
+                        <label>Passwort*</label>
+                        <div class="position-relative">
+                          <input [type]="showSignupPassword ? 'text' : 'password'" placeholder="Passwort eingeben" class="pass_log_id w-100" formControlName="password">
+                          <span class="position-absolute top-50 end-0 translate-middle-y pe-3" style="cursor:pointer;" (click)="toggleSignupPassword()">
+                            <i class="bi" [ngClass]="showSignupPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+                          </span>
+                        </div>
+                        <small class="text-danger" *ngIf="signupForm.get('password')?.touched && signupForm.get('password')?.invalid">Mindestens 8 Zeichen, Groß- & Kleinbuchstaben, Zahl und Symbol</small>
+                      </div>
+                    </div>
+
+                    <!-- CONFIRM PASSWORD -->
+                    <div class="col-12">
+                      <div class="input-group-meta position-relative mb-20">
+                        <label>Passwort bestätigen*</label>
+                        <div class="position-relative">
+                          <input [type]="showSignupConfirmPassword ? 'text' : 'password'" placeholder="Passwort bestätigen" class="pass_log_id w-100" formControlName="confirmPassword">
+                          <span class="position-absolute top-50 end-0 translate-middle-y pe-3" style="cursor:pointer;" (click)="toggleSignupConfirmPassword()">
+                            <i class="bi" [ngClass]="showSignupConfirmPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+                          </span>
+                        </div>
+                        <small class="text-danger" *ngIf="signupForm.errors?.['notMatch'] && signupForm.get('confirmPassword')?.touched">Passwörter stimmen nicht überein</small>
+                      </div>
+                    </div>
+
+                    <!-- TERMS -->
+                    <div class="col-12">
+                      <div class="agreement-checkbox d-flex justify-content-between align-items-center">
+                        <div>
+                          <input type="checkbox" id="remember2">
+                          <label for="remember2">
+                            Mit dem Klick auf „Registrieren“ akzeptieren Sie die
+                            <a href="javascript:void(0);">Nutzungsbedingungen</a> & 
+                            <a href="javascript:void(0);">Datenschutzerklärung</a>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- BUTTON -->
+                    <div class="col-12">
+                      <button class="btn-two w-100 text-uppercase d-block mt-20" type="submit">Registrieren</button>
+                    </div>
+
+                  </div>
+                </form>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="scroll-top" [ngStyle]="{display: scrollVisible ? 'block' : 'none'}" (click)="scrollToTop()">
+    <i class="bi bi-arrow-up-short"></i>
+  </button>
+
+</div>

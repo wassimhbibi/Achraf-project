@@ -1,0 +1,332 @@
+<app-navbar-3></app-navbar-3>
+<div class="hero-banner-three position-relative z-1 pt-130 lg-pt-100 pb-170 xl-pb-130 lg-pb-100">
+    <div class="hero-slider-one m0">
+        <div class="item m0">
+            <div class="hero-img" style="background-image: url(assets/images/caravan/header-bg.jpg);"></div>
+        </div>
+    </div>
+    <div class="container position-relative z-2">
+        <div class="row">
+            <div class="col-lg-10 m-auto">
+                <h1 class="hero-heading text-center text-white font-garamond fw-500 fadeInUp" data-aos="fade-up"><span><img src="assets/images/shape/shape_34.svg" alt="" class="lazy-img"> Wählen Sie den</span> <br> Wohnwagen, der zu Ihnen passt</h1>
+                <p class="fs-24 text-white text-center pt-35 md-pt-20 pb-55 lg-pb-40 fadeInUp" data-aos="fade-up" data-aos-delay="100">Wir bieten mehr als 2.000 Wohnwagen, Stellplätze & Grundstücke.</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xxl-10 m-auto">
+                <div class="search-wrapper-one layout-one position-relative fadeInUp"  data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-wrapper">
+                        <form action="listing_07.html">
+                            <div class="row gx-0 align-items-center">
+                                <div class="col-xl-3 col-lg-4">
+                                    <div class="input-box-one border-left">
+                                        <div class="label">Ich suche eine Stadt...</div>
+                                        <ng-select [items]="options" bindLabel="label" (change)="onCityChange($event)" bindValue="value" [placeholder]="'Stadt suchen'">
+                                            <ng-option *ngFor="let option of options" [value]="option.value">{{ option.label }}</ng-option>
+                                        </ng-select>
+                                    </div>
+                                </div>
+
+                            <div class="col-xl-2 col-lg-4" style="margin-right: 35px;">
+                                <div class="input-box-one">
+                                    <label class="label" for="startDate">Startdatum</label>
+                                         <input type="date" [(ngModel)]="startDate" id="startDate" name="startDate"  class="date-input">
+                                </div>
+                            </div>
+
+                          
+
+                                <div class="col-xl-2 col-lg-4" style="margin-right: 35px;">
+                                <div class="input-box-one">
+                                    <label class="label" for="startDate">Enddatum</label>
+                                         <input type="date" [(ngModel)]="endDate" id="startDate" name="endDate" [min]="minEndDate" class="date-input">
+                                </div>
+                            </div>
+
+
+                                 <div class="col-xl-2 col-lg-4" style="margin-left: 10px;">
+                                <div class="input-box-one">
+                                    <label class="label" for="startDate">Personen</label>
+                                         <input type="number" min="1" [(ngModel)]="numPer" id="startDate" name="personnes"  class="num-input">
+
+                                         
+                                </div>
+                            </div>
+
+                            
+                               
+                                <div class="col-xl-2 col-lg-4" style="margin-top: 20px;">
+                                    <div class="input-box-one lg-mt-1">
+                                        <button class=" tran3s search-btn-three" (click)="submitSearch()">
+                                            Suchen
+                                            <i class="fas fa-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <img src="assets/images/shape/shape_35.svg" alt="" class="lazy-img shapes shape_01">
+    <img src="assets/images/shape/shape_36.svg" alt="" class="lazy-img shapes shape_02">
+</div>
+
+<div class="block-feature-seven position-relative z-1 mt-120 xl-mt-100">
+    <div class="container container-large">
+        <div class="position-relative">
+            <div class="text-center mb-30 fadeInUp" data-aos="fade-up">
+                <div class="title-one mb-30 lg-mb-20">
+                    <h2 class="font-garamond star-shape"> Unsere Kunden lieben <em>Caravan-Abenteuer</em> <span class="star-shape"><img src="assets/images/shape/shape_37.svg" alt="" class="lazy-img"></span></h2>
+                    <p class="fs-24 mt-xs">“Hervorragender Service, meinen Traum-Caravan schnell gefunden!”</p>
+                </div>
+                <ul class="rating style-none d-flex justify-content-center">
+                    <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                    <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                    <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                    <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                    <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                    <li><span class="color-dark fw-500">4.7</span> (18.000 Bewertungen)</li>
+                </ul>
+            </div>
+       
+
+        </div>
+    </div>
+</div>
+<div class="property-listing-three position-relative z-1 mt-170 xl-mt-140 lg-mt-120">
+    <div class="container container-large">
+        <div class="position-relative">
+          
+            <div class="row gx-xxl-5">
+                <div class="col-lg-8 d-flex">
+                    <div class="listing-card-three w-100 h-100 position-relative z-1 fadeInUp" data-aos="fade-up" style="background-image: url(assets/images/caravan/caravan1.jpg);">
+                       
+                    </div>
+                </div>
+                <div class="col-lg-4 d-flex">
+                    <div class="w-100 h-100">
+                        <div class="row h-100">
+                            <div class="col-lg-12 col-md-6">
+                                <div class="listing-card-two w-100 position-relative z-1 md-mt-40 fadeInUp" data-aos="fade-up" style="background-image: url(assets/images/caravan/caravan2.jpg);">
+                                    <div class="w-100 h-100 d-flex flex-column">
+                                        <div class="tag fw-500 text-uppercase">Reise frei</div>
+                                        <div class="mt-auto d-lg-flex justify-content-between align-items-center">
+                                            <div class="md-mb-20">
+                                              <h5 class="text-white">Caravan erleben</h5>
+                                                 <p class="m0 text-white">ervorragender Service, meinen Traum-Caravan problemlos gemietet!</p>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-12 col-md-6">
+                                <div class="listing-card-two w-100 position-relative z-1 mt-40 fadeInUp" data-aos="fade-up" style="background-image: url(assets/images/caravan/caravan3.jpg);">
+                                    <div class="w-100 h-100 d-flex flex-column">
+                                        <div class="tag fw-500 text-uppercase">Reise frei</div>
+                                        <div class="mt-auto d-lg-flex justify-content-between align-items-center">
+                                            <div class="md-mb-20">
+                                                <h5 class="text-white">Luxus unterwegs</h5>
+                                                <p class="m0 text-white">Finde deinen Traum-Caravan und starte dein Abenteuer in Deutschland!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="section-btn text-center md-mt-60">
+                <a routerLink="/listing_04" class="btn-five md"><span>Explore All</span> <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="block-feature-eight position-relative z-1 mt-170 xl-mt-140 lg-mt-120">
+    <div class="container container-large">
+        <div class="position-relative">
+            <div class="row align-items-xl-end">
+                <div class="col-xl-7 col-lg-6">
+                    <div class="pe-xl-5 me-xxl-3 fadeInLeft" data-aos="fade-left">
+                        <div class="title-one pe-xl-5">
+                            <h2 class="font-garamond">Entdecke & finde deinen <em>Traum-Caravan</em> <span class="star-shape"><img src="assets/images/shape/shape_37.svg" alt="" class="lazy-img"></span></h2>
+                        </div>
+                        <div class="row gx-xl-4 align-items-end">
+                            <div class="col-7">
+                                <div class="media-block position-relative z-1">
+                                    <img src="assets/images/caravan/caravan4.avif" alt="" class="lazy-img main-img w-100">
+                                </div>
+                            </div>
+                            <div class="col-5">
+                                <div class="media-block position-relative z-1">
+                                    <img src="assets/images/caravan/caravan5.jpg" alt="" class="lazy-img main-img w-100">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-5 col-lg-6">
+                    <div class="block-two ps-xxl-5 md-mt-100">
+                        <div class="bg-wrapper fadeInRight" data-aos="fade-right">
+                            <p class="fs-24 fst-italic pe-xl-5">“Finde deinen Traum-Caravan und starte dein Abenteuer auf Rädern.”</p>
+                            <div class="counter-wrapper pb-40 mt-45 lg-mt-20 mb-60 lg-mb-20">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <div class="counter-block-one mt-20">
+                                            <div class="main-count fw-500 color-dark"><span class="counter">2.500</span>+</div>
+                                            <span>Vermietete Caravans</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="counter-block-one mt-20">
+                                            <div class="main-count fw-500 color-dark"><span class="counter">150</span>+</div>
+                                            <span>Abenteuer-Destinationen</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <ul class="list-style-one fs-22 color-dark style-none">
+                                 <li>Günstige Mietoptionen & flexible Zahlungspläne</li>
+                                <li>Über 2.500 Caravans verfügbar und regelmäßig aktualisiert</li>
+                                <li>Fachkundige Beratung für Ihre Caravan-Abenteuer</li>
+                            </ul>
+                            <div class="mt-70 lg-mt-50">
+                                <a routerLink="/about_us_02" class="btn-five md"><span>Mehr erfahren</span> <i class="bi bi-arrow-up-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row gx-lg-5 align-items-center mt-120 lg-mt-50">
+                <div class="col-lg-3">
+                    <div class="card-style-three border-20 mt-40 fadeInUp" data-aos="fade-up">
+                        <div class="bg-wrapper text-center">
+                            <h3>07+</h3>
+                           <p>Jahre Erfahrung <br>mit Stolz.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-9 ps-xl-5">
+                    <div class="row gx-xl-5">
+                        <div class="col-md-4" *ngFor="let feature of features">
+                            <div class="card-style-four mt-40 fadeInUp" data-aos="fade-up">
+                                <div class="icon style-two rounded-circle d-flex align-items-center justify-content-center position-relative bg-color-cercle">
+                                    <img [src]="feature.icon" alt="" class="lazy-img">
+                                </div>
+                                <h5 class="mt-35 mb-15">{{ feature.title }}</h5>
+                                <p>{{ feature.description }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="fancy-banner-six fadeInUp mt-160 xl-mt-140 lg-mt-100" data-aos="fade-up">
+    <div class="container container-large">
+        <div class="bg-wrapper position-relative z-1 pt-85 md-pt-50 pb-140 md-pb-100 ps-4 pe-4">
+            <div class="row">
+                <div class="col-xl-7 col-lg-8 m-auto">
+                    <div class="title-one text-center pe-xxl-2 ps-xxl-2">
+                        <h2 class="font-garamond text-white"> Wo immer Sie sind, finden Sie uns <em>überall <span>einfach</span></em> <span class="star-shape"><img src="assets/images/shape/shape_37.svg" alt="" class="lazy-img"></span></h2>
+                    </div>
+                </div>
+            </div>
+            <div class="map-wrapper position-relative me-auto ms-auto mt-100 xl-mt-50 mb-50">
+                <img src="assets/images/caravan/map.png" alt="" class="lazy-img w-100">
+                <div *ngFor="let pin of mapPins" class="location-pin">
+                    <div class="dot-marker rounded-circle"></div>
+                    <div class="map-info tran3s d-flex">
+                        <div class="info">
+                            <h6>{{ pin.country }}</h6>
+                            <span>{{ pin.address }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="country-list d-flex flex-wrap">
+                <div *ngFor="let list of countryLists" class="list-block">
+                    <div class="title">{{ list.title }}</div>
+                    <ul class="style-none d-flex flex-wrap">
+                        <li *ngFor="let country of list.countries">{{ country }}</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-slide-wrapper">
+                <div class="marquee">
+                    <p>{{ marqueeText }}</p>
+                    <p>{{ marqueeText }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="feedback-section-four position-relative overflow-hidden z-1 pt-150 lg-pt-120 pb-110 lg-pb-80">
+    <div class="container container-large">
+        <div class="position-relative z-1">
+            <div class="row">
+                <div class="col-xl-6 col-lg-8">
+                    <div class="title-one pe-xxl-5 mb-75 xl-mb-50 fadeInUp" data-aos="fade-up">
+                        <h2 class="font-garamond">Vertraue nicht uns, vertraue <em>unseren Kunden</em> <span class="star-shape"><img src="assets/images/shape/shape_37.svg" alt="" class="lazy-img"></span></h2>
+                        <p class="fs-20 m0">Die Zufriedenheit unserer Kunden spricht lauter als Worte. Hören Sie selbst.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-container swiper">
+                <div class="swiper-wrapper">
+                    <div *ngFor="let feedback of feedbacks" class="swiper-slide">
+                        <div class="feedback-block-four">
+                            <div class="d-flex align-items-center">
+                                <img [src]="feedback.image" alt="" class="rounded-circle avatar">
+                                <div class="ps-3">
+                                    <h6 class="fs-20 m0">{{ feedback.name }}</h6>
+                                    <span class="fs-16">{{ feedback.location }}</span>
+                                </div>
+                            </div>
+                            <blockquote>{{ feedback.message }}</blockquote>
+                            <ul class="rating style-none d-flex">
+                                <li *ngFor="let star of feedback.stars"><i class="fa-sharp fa-solid fa-star"></i></li>
+                            </ul>
+                            <img [src]="feedback.icon" alt="" class="icon">
+                        </div>
+                    </div>
+                </div>
+            </div>
+         
+        </div>
+    </div>
+    <img src="assets/images/shape/shape_42.svg" alt="" class="lazy-img shapes shape_01 fadeInDown" data-aos="fade-down" data-aos-delay="200">
+    <img src="assets/images/shape/shape_43.svg" alt="" class="lazy-img shapes shape_02 fadeInUp" data-aos="fade-up">
+</div>
+<!-- <div class="partner-section-one mt-45">
+    <div class="container">
+        <h6 class="text-center fs-20 mb-50 lg-mb-30">100+ Company trusted by us.</h6>
+    </div>
+    <div class="swiper-container swiper" id="carousel1">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide" *ngFor="let image of logoImages">
+                <img [src]="image" alt="">
+            </div>
+        </div>
+    </div>
+</div> -->
+<div class="caravan-hero mt-110 xl-mt-80 mb-130 xl-mb-100 lg-mb-80">
+    <div class="container container-large">
+        <div class="bg-wrapper position-relative z-1 pt-85 lg-pt-70 pb-100 xl-pb-80 lg-pb-70">
+            <div class="row">
+                <div class="col-xl-7 col-lg-8 col-md-10 m-auto text-center">
+                    <h2 class="font-garamond text-white">Finde dein Traum-Caravan für die ganze Familie</h2>
+                    <p class="fs-24 text-white mt-30 mb-45 lg-mb-30">Über 2.500 Caravans und Stellplätze warten auf dich.</p>
+                    <a routerLink="/about_us_01" class="btn-two"><span>Loslegen</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<app-footer-2></app-footer-2>

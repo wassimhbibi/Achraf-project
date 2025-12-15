@@ -1,0 +1,47 @@
+
+
+.input-box-one .label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.date-input {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  outline: none;
+  width: 220px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.date-input:focus {
+  box-shadow: 0 0 5px rgba(76, 175, 80, 0.4);
+}
+
+.num-input{
+    padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  outline: none;
+  width: 100px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+
+.btn-mt{
+    margin-top:20px;
+}
+
+.bg-color-cercle{
+  background-color: white !important;
+}
+
+.caravan-hero {
+  background-image: url('/assets/images/caravan/caravan4.avif');
+  background-size: cover;      
+  background-repeat: no-repeat; 
+  background-position: center;
+}
